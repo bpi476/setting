@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Setting Mesin</title>
+    <!-- Google Fonts untuk tampilan modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --accent-bg: #eff6ff;
+            --accent-text: #1e40af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 20px 16px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            background: #f1f5f9;
+            padding: 4px;
+            margin: 16px;
+            border-radius: 8px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--card-bg);
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Content Area */
+        .tab-content {
+            display: none;
+            padding: 0 16px 24px 16px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background-color: #fafafa;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s;
+            -webkit-appearance: none; /* Reset iOS style */
+        }
+
+        /* Custom arrow for select on mobile */
+        .select-wrapper {
+            position: relative;
+        }
+        .select-wrapper::after {
+            content: '▼';
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--primary);
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Result Box */
+        .result-box {
+            background-color: var(--accent-bg);
+            border: 1px dashed #bfdbfe;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            color: var(--accent-text);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .result-value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 8px 0;
+        }
+
+        .result-detail {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Kalkulator Setting Mesin</h1>
+        <p>cek dengan teliti</p>
+    </header>
+
+    <!-- Navigasi Pilihan Mesin -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('harmonika')">Kawat Harmonika</button>
+        <button class="tab-btn" onclick="switchTab('duri')">Kawat Duri</button>
+    </div>
+
+    <!-- SEKSI KAWAT HARMONIKA -->
+    <div id="harmonika" class="tab-content active">
+        <div class="form-group">
+            <label for="meshSelect">Pilih Ukuran Mesh</label>
+            <div class="select-wrapper">
+                <select id="meshSelect" onchange="hitungHarmonika()">
+                    <option value="0.06">40x40 - 60mm</option>
+                    <option value="0.07" selected>50x50 - 70mm</option>
+                    <option value="0.09">60x60 - 90mm</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="panjangHarmonika">Panjang Rol (Meter)</label>
+            <input type="number" id="panjangHarmonika" value="25" placeholder="Masukkan panjang..." oninput="hitungHarmonika()" min="1">
+        </div>
+
+        <div class="result-box">
+            <div class="result-label">Setting Jumlah Mesh (Kotak)</div>
+            <div id="hasilHarmonika" class="result-value">357</div>
+            <div class="result-detail">Masukkan angka ini pada panel "SEGMENT AMOUNT"</div>
+        </div>
+    </div>
+
+    <!-- SEKSI KAWAT DURI -->
+    <div id="duri" class="tab-content">
+        <div class="form-group">
+            <label for="jarakSelect">Pilih Jarak Antar Duri</label>
+            <div class="select-wrapper">
+                <select id="jarakSelect" onchange="hitungDuri()">
+                    <option value="8">8 cm</option>
+                    <option value="10" selected>10 cm</option>
+                    <option value="12">12 cm</option>
+                    <option value="15">15 cm</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="panjangDuri">Panjang Rol (Meter)</label>
+            <input type="number" id="panjangDuri" value="30" placeholder="Masukkan panjang..." oninput="hitungDuri()" min="1">
+        </div>
+
+        <div class="result-box">
+            <div class="result-label">Setting Counter Mesin</div>
+            <div id="hasilDuri" class="result-value">300</div>
+            <div class="result-detail">Mesin akan berhenti otomatis setelah mencapai hitungan ini</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Fungsi ganti tab menu
+    function switchTab(tabName) {
+        // Ambil semua content dan tombol
+        const contents = document.querySelectorAll('.tab-content');
+        const buttons = document.querySelectorAll('.tab-btn');
+        
+        // Sembunyikan semua content dan nonaktifkan tombol
+        contents.forEach(content => content.classList.remove('active'));
+        buttons.forEach(btn => btn.classList.remove('active'));
+        
+        // Tampilkan yang dipilih
+        document.getElementById(tabName).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    // Perhitungan otomatis Kawat Harmonika
+    function hitungHarmonika() {
+        const pjgMesh = parseFloat(document.getElementById('meshSelect').value);
+        const pjgRol = parseFloat(document.getElementById('panjangHarmonika').value);
+        const hasilDiv = document.getElementById('hasilHarmonika');
+        
+        if (!pjgRol || pjgRol <= 0) {
+            hasilDiv.innerText = "0";
+            return;
+        }
+        
+        // Rumus: Panjang Rol : Panjang Mesh
+        const hitungan = pjgRol / pjgMesh;
+        
+        // Pembulatan matematika standar agar akurat di setting mesin
+        hasilDiv.innerText = Math.round(hitungan);
+    }
+
+    // Perhitungan otomatis Kawat Duri
+    function hitungDuri() {
+        const jarakDuri = parseFloat(document.getElementById('jarakSelect').value);
+        const pjgRol = parseFloat(document.getElementById('panjangDuri').value);
+        const hasilDiv = document.getElementById('hasilDuri');
+        
+        if (!pjgRol || pjgRol <= 0) {
+            hasilDiv.innerText = "0";
+            return;
+        }
+        
+        // Rumus: Panjang x (100 / jarak cm) -> karena input meter, jarak cm
+        // Contoh: 30m x (100/10) = 30m x 10 = 300
+        const pengali = 100 / jarakDuri;
+        const hitungan = pjgRol * pengali;
+        
+        hasilDiv.innerText = Math.round(hitungan);
+    }
+</script>
+
+</body>
+</html>
